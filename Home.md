@@ -8,7 +8,7 @@ structure and intention of this project has changed drastically from its origin.
 This is a KD-Tree that is optimized for machine learning applications, **however, it can used for less intensive purposes as well**. (Infact, I am writing this for my machine learning library [Supercluster](https://github.com/MathFerret1013/Supercluster)) In machine learning data-sets
  are often built, re-built, and built again. Also, in machine learning, algorithms need to be **fast** 
 for look ups but it is more acceptable to be slow for construction.
-Thus the tree bas been designed with this philosophy in mind. General charateristics are:
+Thus the tree has been designed with this philosophy in mind. General characteristics are:
 
 * **The tree is extremely fast for search.** 
     * For a 10,000 3-nearest-neighbor searches on a 1,000,000 node 2-Dimensional tree using floats is about 7.5 times than the KD-Tree 
@@ -30,18 +30,6 @@ complicated than AVL or Red-Black trees. There do exist adaptive KD-Trees which 
 
 * The tree is generic. Only [`IComparable<T>`](https://msdn.microsoft.com/en-us/library/4d7sx9hd.aspx) is required.
 * The tree requires a metric (a distance measure function) `Func`. KD-Trees are spatial data-structures and one only needs a metric function to implicitly define the [metric space](https://en.wikipedia.org/wiki/Metric_space) in which the KD-Tree lives.
-
-
-### In The Works
-
- The core of the code is there and everything is working and unit tested. But there is stil some work to be done.
-
-**TODO's**:
-
- * ~~Clean up the code to [stylecop](https://visualstudiogallery.msdn.microsoft.com/cac2a05b-6eb6-4fa2-95b9-1f8d011e6cae) standards.~~
- * ~~Document code to [stylecop](https://visualstudiogallery.msdn.microsoft.com/cac2a05b-6eb6-4fa2-95b9-1f8d011e6cae) standards.~~
- * Make an example for the github wiki.
- * Publish a nuget package.
 
 #### Special Thanks
 
