@@ -40,7 +40,11 @@ class Program
 		stopwatch.Start();
 		for (int i = 0; i < testData.Length; i++)
 		{
+                        // Get the three closest points from the target
 			var test = tree.NearestNeighbors(testData[i], 3);
+
+                        // Get all points with in a distance of 100 from the target.
+                        var test2 = tree.RadialSearch(center: testData[i], radius: 100);
 		}
 		stopwatch.Stop();
 
