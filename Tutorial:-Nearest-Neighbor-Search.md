@@ -3,7 +3,7 @@ This page demonstrates how to create KDTree from a data set and use it for a nea
 To construct a KDTree we need a dataset, a specified number of dimensions and  a metric function.
 
 ### Obtain a Dataset
-For this example, we will generate a 2-dimensional dataset of `double`s.
+For this example, we will generate a 2-dimensional dataset of type double.
 Here is a simple function to generate some data
 
 ```C#
