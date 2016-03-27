@@ -4,7 +4,7 @@ started as a fork of the KD-Tree Written by [CodeandCats](https://github.com/cod
 structure and intention of this project has changed drastically from its origin. 
 
 ## When to use a KDTree
-KD-Trees are a type of data structure that can greatly improve the performance of nearest neighbor searches. By "greatly improve" I mean *way* faster than a linear search (iterating through every point, one by one). This is only true *if you have a sufficient amount of data*. 
+KD-Trees are a type of data structure that can greatly improve the performance of nearest neighbor searches. By "greatly improve" I mean *way* faster than a linear search (iterating through every point, one by one). **This is only true if you have a sufficient amount of data**. 
 
 The amount of data you need for a KDTree to be useful depends on the *dimensionality* of your data* of your data. 
 The [wikipedia article on KDTrees](https://en.wikipedia.org/wiki/K-d_tree#High-dimensional_data) states "As a general rule, if the dimensionality is k, the number of points in the data, N, should be N >> 2^k." (The double ">" means much greater than.)
