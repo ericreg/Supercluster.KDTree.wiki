@@ -11,6 +11,9 @@ The [wikipedia article on KDTrees](https://en.wikipedia.org/wiki/K-d_tree#High-d
 
 **If you violate this rule then KDTree search performance degrades into linear search performance**. In practice, a malformed KDTree may perform worse than a linear search as modern processors have various tricks to speed up iteration through arrays such as [automatic vectorization](https://en.wikipedia.org/wiki/Automatic_vectorization), [branch prediction](http://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-an-unsorted-array) and [loop exchanging](http://stackoverflow.com/questions/11276291/why-cant-or-doesnt-the-compiler-optimize-a-predictable-addition-loop-into-a/11276462).
 
+## "But my data has like, 5000 dimensions! Help!"
+If your data has many dimensions, and you need to perform nearest neighbor searches quickly, then you should probably look into to a data structure which allows [approximate nearest neighbor searches](https://en.wikipedia.org/wiki/Nearest_neighbor_search#Approximate_nearest_neighbor). These methods are usually produce the true nearest neighbor roughly more than 70% of the time and are usually much faster than a linear search. As a last piece of advice, a KDTree is a serial data structure (i.e., it is not parallelized). Linear searches can easily be made parallel for a quick performance boost.  
+
 **Documentation and Tutorials**:
 *  MSDN Style Documentation: http://mathferret1013.github.io/Supercluster.KDTree
 *  Nuget Package: `Install-Package Supercluster.KDTree`
