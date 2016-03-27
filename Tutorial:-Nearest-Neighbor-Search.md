@@ -39,12 +39,15 @@ One thing to note here about the metric function; It does not have `Math.Sqrt()`
 
 ### Construct a KDTree
 Lets generate 1,000,000 points and 10,000 test points to perform nearest neighbor searches against.
-Once we have this data, we simply provide the data to the `KDTree` constructor.
+Once we have this data, we simply provide the data to the `KDTree` constructor. Since this is a test 
+and we don't have any true objects to associate with our points, we will just provide the ToString() of
+each point as a node object.
 
 ```C#
 var treeData = GenerateData(1000000, 1000);
+var treeNodes = treeData.Select(p => p.ToString()).ToArray();
 var testData = GenerateData(10000, 1000);
-var tree = new KDTree<double>(2, treeData, L2Norm);
+var tree = new KDTree<double, string>(2, treeData, treeNodes, L2Norm);
 ```
 
 ### Nearest Neighbor Searching
