@@ -9,8 +9,9 @@ Similar to the nearest neighbor tutorial we generate 1,000,000 points and 10,000
 
 ```C#
 var treeData = GenerateData(1000000, 1000);
+var treeNodes = treeData.Select(p => string.Empty).ToArray();
 var testData = GenerateData(10000, 1000);
-var tree = new KDTree<double>(2, treeData, L2Norm);
+var tree = new KDTree<double, string>(2, treeData, treeNodes, L2Norm);
 
 // Measure the time to search
 var stopwatch = new Stopwatch();
@@ -38,8 +39,9 @@ modifying the code to be:
 ```C#
 // Generate some data for the tree and testing
 var treeData = GenerateData(1000000, 1000);
+var treeNodes = treeData.Select(p => string.Empty).ToArray();
 var testData = GenerateData(10000, 1000);
-var tree = new KDTree<double>(2, treeData, L2Norm);
+var tree = new KDTree<double, string>(2, treeData, treeNodes, L2Norm);
 var pointsReturned = new List<int>();
 
 // Measure the time to search
