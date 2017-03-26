@@ -75,7 +75,7 @@ There is actually much going on in this method. Lets look at a few things.
 
 Specifying the number of neighbors returned in a radial search completely changes the intent of the query. The query `tree.RadialSearch(center: testData[i], radius: 100, neighboors: 3)` answers the question "What are the 3 closest coffee shops from my location within 100 miles" where the query `tree.RadialSearch(center: testData[i], radius: 100)` answers the questions what are all the coffee shows from my location within 100 miles?
 
-A radial search without the specified number of neighbors will always be more expensive that a nearest neighbors search as more branches have to be traversed during the search process. However, a single radial search is still **extremely**. Keep in mind, the *total time for all searches combined was  2247 milliseconds*. **The average time in milliseconds for a single search was only 0.0007 milliseconds**. 
+A radial search without the specified number of neighbors will always be more expensive that a nearest neighbors search as more branches have to be traversed during the search process. However, a single radial search is still **extremely** quick. Keep in mind, the *total time for all searches combined was  2247 milliseconds*. **The average time in milliseconds for a single search was only 0.0007 milliseconds**. 
 
 ### Radius Depends on your Metric Function
 When you specify the radius for your radial search it the radius **as measured using your metric function**. Take for example the euclidean distance without a square root as a metric function. 
